@@ -4,20 +4,815 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orlando Holiday 2026: One Epic Night Together</title>
-  <!-- Full content from attachment with completion for truncated sections -->
-  <style>/* styles from source */</style>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1b2542;
+      --text: #f3f6ff;
+      --muted: #a6b2d1;
+      --border: #29365c;
+      --gold: #f5c451;
+      --teal: #38bdf8;
+      --green: #34d399;
+      --purple: #a78bfa;
+      --red: #fb7185;
+      --orange: #fb923c;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #162040 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 16px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--gold);
+    }
+
+    header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    /* Hide native radio inputs */
+    input.state-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Quick Schedule Strip */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Collapsible Essentials */
+    details.essentials {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.essentials summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+    }
+
+    details.essentials summary::-webkit-details-marker { display: none; }
+
+    details.essentials summary::after {
+      content: "+";
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    details.essentials[open] summary::after {
+      content: "-";
+    }
+
+    .essentials-body {
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+
+    .essentials-body h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .essentials-body ul, .essentials-body ol {
+      padding-left: 18px;
+      color: var(--text);
+    }
+
+    .essentials-body li { margin-bottom: 4px; }
+
+    /* Sticky Filter Bar */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .tabs, .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
+    .filters { margin-top: 8px; }
+
+    label.pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+
+    /* Active Pill States (Pure CSS) */
+    #w-all:checked ~ .controls label[for="w-all"],
+    #w-celestial:checked ~ .controls label[for="w-celestial"],
+    #w-nintendo:checked ~ .controls label[for="w-nintendo"],
+    #w-dark:checked ~ .controls label[for="w-dark"],
+    #w-wizarding:checked ~ .controls label[for="w-wizarding"],
+    #w-berk:checked ~ .controls label[for="w-berk"] {
+      background: var(--gold);
+      color: #0b1020;
+      border-color: var(--gold);
+    }
+
+    #f-all:checked ~ .controls label[for="f-all"],
+    #f-early:checked ~ .controls label[for="f-early"],
+    #f-vegan:checked ~ .controls label[for="f-vegan"],
+    #f-bar:checked ~ .controls label[for="f-bar"] {
+      background: var(--teal);
+      color: #0b1020;
+      border-color: var(--teal);
+    }
+
+    /* World Filtering (Pure CSS) */
+    #w-celestial:checked ~ .worlds-wrap .world-card:not([data-world="celestial"]),
+    #w-nintendo:checked ~ .worlds-wrap .world-card:not([data-world="nintendo"]),
+    #w-dark:checked ~ .worlds-wrap .world-card:not([data-world="dark"]),
+    #w-wizarding:checked ~ .worlds-wrap .world-card:not([data-world="wizarding"]),
+    #w-berk:checked ~ .worlds-wrap .world-card:not([data-world="berk"]) {
+      display: none;
+    }
+
+    /* Venue Tag Filtering (Pure CSS) */
+    #f-early:checked ~ .worlds-wrap .venue:not([data-tags~="early"]),
+    #f-vegan:checked ~ .worlds-wrap .venue:not([data-tags~="vegan"]),
+    #f-bar:checked ~ .worlds-wrap .venue:not([data-tags~="bar"]) {
+      display: none;
+    }
+
+    /* Hide worlds with no matching venues under a specific filter */
+    #f-early:checked ~ .worlds-wrap .world-card[data-world="nintendo"],
+    #f-bar:checked ~ .worlds-wrap .world-card[data-world="nintendo"],
+    #f-bar:checked ~ .worlds-wrap .world-card[data-world="berk"] {
+      display: none;
+    }
+
+    /* World Cards */
+    .world-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent, var(--gold));
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .world-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .world-header h2 {
+      font-size: 1.15rem;
+      color: var(--accent, var(--gold));
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .venue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .venue {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .venue-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-early { background: rgba(245, 196, 81, 0.2); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.4); }
+    .badge-vegan { background: rgba(52, 211, 153, 0.18); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-bar { background: rgba(167, 139, 250, 0.18); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.4); }
+
+    .venue ul {
+      padding-left: 16px;
+      font-size: 0.83rem;
+      color: #dce4f7;
+    }
+
+    .venue li { margin-bottom: 5px; }
+    .venue li strong { color: #ffffff; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .meta-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .meta-box ul { padding-left: 16px; }
+    .meta-box li { margin-bottom: 3px; }
+
+    footer {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--text); }
+
+    /* Print to PDF Styles */
+    @media print {
+      body { background: #ffffff; color: #111827; padding: 0; font-size: 11px; }
+      header { background: #ffffff; color: #111827; border-bottom: 2px solid #111827; padding: 10px 0; }
+      header h1 { color: #111827; }
+      header p, .stat-sub, .section-title, footer { color: #4b5563; }
+      .controls { display: none !important; }
+      .world-card, .venue { display: block !important; }
+      .world-card, .venue, .stat-card, details.essentials, .meta-box, footer {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+      .venue ul, .venue li strong { color: #111827 !important; }
+      .stat-time, .world-header h2, .meta-box h4, .essentials-body h3 { color: #111827 !important; }
+      details.essentials { display: block; }
+    }
+  </style>
 </head>
 <body>
+
 <header>
   <h1>Orlando Holiday 2026: One Epic Night Together</h1>
   <p>Universal Epic Universe &bull; Private Team Member Event Guide</p>
 </header>
+
 <div class="container">
-  <!-- Key schedule and essentials from source -->
-  <p>Full interactive guide content (Celestial Park details included; other worlds placeholders due to truncation in source file). See repo for updates.</p>
-  <!-- ... remaining content would be the full HTML from /workspace/artifacts/index.html -->
+
+  <!-- Key Schedule Strip -->
+  <div class="timeline-grid">
+    <div class="stat-card">
+      <div class="stat-time">6:00 to 9:00 PM</div>
+      <div class="stat-label">Main Gate Check-In</div>
+      <div class="stat-sub">Bring TM ID + Email QR. Guests check in with you. Free parking w/ ID or after 6 PM.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-time">6:00 to 7:00 PM</div>
+      <div class="stat-label">Early Park Access</div>
+      <div class="stat-sub">Public closes at 7 PM. 4 select restaurants start free dining at 6 PM.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-time">7:00 to 11:00 PM</div>
+      <div class="stat-label">Private Event</div>
+      <div class="stat-sub">Display wristband until park clears. Complimentary food & attractions.</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-time">10:45 PM / 11:00 PM</div>
+      <div class="stat-label">Last Call & Exit</div>
+      <div class="stat-sub">All bars close at 10:45 PM. Event ends at 11:00 PM.</div>
+    </div>
+  </div>
+
+  <!-- Collapsible Check-In & Ordering Guide -->
+  <details class="essentials" open>
+    <summary>Mobile Food Ordering & Drink Ticket Rules</summary>
+    <div class="essentials-body">
+      <div>
+        <h3>Mobile Ordering (Restaurants)</h3>
+        <ol>
+          <li>Download the <strong>Universal Orlando App</strong>, create an account, and add a valid credit card (not charged for eligible food).</li>
+          <li>Tap <strong>Order Food</strong> on the home screen and build your order.</li>
+          <li>On <strong>Review Order</strong>, tap <strong>Apply Passholder Discount</strong> and scan the Event Barcode at the restaurant for 100% off.</li>
+          <li>Complete checkout and enter your table number.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Snack Carts & Drink Tickets</h3>
+        <ul>
+          <li><strong>Snack Carts:</strong> Walk up and order directly (no mobile order needed).</li>
+          <li><strong>Alcoholic Drinks (21+):</strong> 2 complimentary drink tickets given at check-in (valid ID required). Valid starting at 6:00 PM for beer, wine, well liquors, and select specialty drinks.</li>
+          <li><strong>Non-Alcoholic:</strong> No ticket required.</li>
+          <li><strong>Bars Close:</strong> 10:45 PM sharp.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <!-- Pure CSS State Radios -->
+  <input type="radio" name="world" id="w-all" class="state-radio" checked />
+  <input type="radio" name="world" id="w-celestial" class="state-radio" />
+  <input type="radio" name="world" id="w-nintendo" class="state-radio" />
+  <input type="radio" name="world" id="w-dark" class="state-radio" />
+  <input type="radio" name="world" id="w-wizarding" class="state-radio" />
+  <input type="radio" name="world" id="w-berk" class="state-radio" />
+
+  <input type="radio" name="filter" id="f-all" class="state-radio" checked />
+  <input type="radio" name="filter" id="f-early" class="state-radio" />
+  <input type="radio" name="filter" id="f-vegan" class="state-radio" />
+  <input type="radio" name="filter" id="f-bar" class="state-radio" />
+
+  <!-- Sticky Controls -->
+  <div class="controls">
+    <div class="tabs">
+      <label class="pill" for="w-all">All Worlds</label>
+      <label class="pill" for="w-celestial">Celestial Park</label>
+      <label class="pill" for="w-nintendo">Nintendo World</label>
+      <label class="pill" for="w-dark">Dark Universe</label>
+      <label class="pill" for="w-wizarding">Wizarding World</label>
+      <label class="pill" for="w-berk">Isle of Berk</label>
+    </div>
+    <div class="filters">
+      <label class="pill" for="f-all">Show All</label>
+      <label class="pill" for="f-early">6:00 PM Early Dining</label>
+      <label class="pill" for="f-vegan">Vegan Options</label>
+      <label class="pill" for="f-bar">Bars & Drinks</label>
+    </div>
+  </div>
+
+  <!-- Worlds Wrapper -->
+  <div class="worlds-wrap">
+
+    <!-- CELESTIAL PARK -->
+    <section class="world-card" data-world="celestial" style="--accent: #f5c451;">
+      <div class="world-header">
+        <h2>Celestial Park</h2>
+      </div>
+
+      <div class="section-title">Dining & Carts</div>
+      <div class="venue-grid">
+        <div class="venue" data-tags="early vegan">
+          <div class="venue-name">The Oak & Star Tavern <span class="badge badge-early">6:00 PM</span></div>
+          <ul>
+            <li><strong>One Meat, One Side Platter:</strong> Choice of 14-Hour Smoked Brisket, Banana Leaf Smoked Pulled Pork, or BBQ Jackfruit + BBQ Crinkle Fries, Smoked Harissa Cauliflower, or Three Cheese Mac & Cheese.</li>
+            <li><strong>Mini Banana Pudding:</strong> Vanilla pudding, banana, whipped topping.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="vegan">
+          <div class="venue-name">Pizza Moon <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Lunar Caesar:</strong> Romaine, Parmesan crisps, Caesar dressing, croutons.</li>
+            <li><strong>Pizza Moon Pepperoni:</strong> Tomato sauce, fromage de lune, pepperoni <em>(GF available on request)</em>.</li>
+            <li><strong>Harvest Moon (Vegan):</strong> Tomato sauce, grilled artichokes, Divina tomato, roasted peppers, Castelvetrano olives, arugula.</li>
+            <li><strong>Mini Brownie Eclipse:</strong> Warm brownie, Nutella, toasted marshmallows, crushed Oreo.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="vegan">
+          <div class="venue-name">Meteor Astropub <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Astro Pub Burger:</strong> Black Angus beef, American cheese, cherry pepper aioli, garlic pickles, brioche bun.</li>
+            <li><strong>Alya's Brisket Melt:</strong> Smoked brisket, smoked Cheddar, American & Cheddar, honey BBQ, toasted brioche.</li>
+            <li><strong>Vegan Sausage & Peppers (Vegan):</strong> Plant-based Italian sausage, pepperonata, basil aioli, arugula, toasted roll.</li>
+            <li><strong>Chicken Tenders:</strong> Served with fries and applesauce.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="vegan">
+          <div class="venue-name">Celestial Park Carts <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Frosty Moon:</strong> Soft Serve (Gold Star Sprinkles or Oreo Crumbles), Dole Lime <em>(Vegan)</em>.</li>
+            <li><strong>Star Sui Bao:</strong> Pork Soup Dumplings, Celestial Steamed Bun, Legacy Soda.</li>
+            <li><strong>Comet Bites:</strong> Chicken Tinga Taco, Legacy Soda.</li>
+            <li><strong>Goddess of Refreshment:</strong> Churros (incl. Holiday Churro), Pretzels.</li>
+            <li><strong>Celestial Popcorn:</strong> Popcorn, ICEE, Legacy Soda.</li>
+            <li><strong>Starbucks:</strong> Open for cash purchases only.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="bar">
+          <div class="venue-name">Celestial Park Bars <span class="badge badge-bar">Close 10:45 PM</span></div>
+          <ul>
+            <li><strong>Aquaria Bar (Atlantic):</strong> Silent Nightcap, Spice Route Old Fashioned, Rosemary Paloma, Espresso Manhattan, Fountain of Youth, Aranciata Mule, Beer, Wine, Merry Mistletoe Mocktail.</li>
+            <li><strong>CelesTiki:</strong> Waturi Punch, Mai Tai, Frozen (Tikijito, Pina Colada, Margarita), Beer, Wine, Papa Rangi's Elixir Mocktail.</li>
+            <li><strong>Bar Zenith:</strong> Frozen (Star-Garita, Cosmos-Politan, Asteroi-Daiquiri), Parallax Punch, Beers, Seltzers, Wine, Eccentric Orbit Mocktail.</li>
+            <li><strong>Bar Atlas (Meteor Astropub):</strong> Meteorita, Leonid Lemonade, Morito-Jito, Beer, Seltzers, Wine, First Light Mocktail.</li>
+            <li><strong>The Plastered Owl (Oak & Star):</strong> Steel Drum Smash, Rambling Racoon's Margarita, Dapper Deer's Old Fashioned, Beer, Seltzers, Wine.</li>
+            <li><strong>Tiger Bar (Blue Dragon):</strong> Yuzu Drop, Dalgona Khaosan Road, Shiji Tiger, Dotonbori Smash, Sichuan Smash, Guangzhou Glow, Tian Lin Fizz, Chengdu Dream, Beer, Seltzers, Wine, Mocktails (Golden Dragon, Kyoto Sunrise).</li>
+            <li><strong>Vending Carts:</strong> Canned Alcohol.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Stardust Racers</li>
+            <li>Constellation Carousel</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Interactive DJ at Hemisphere Stage (7:30 to 11:00 PM)</li>
+            <li>Cosmos Fountain Shows (8:00, 9:00, 10:00, 10:45 PM)</li>
+            <li>Dueling Guitars at Oak & Star (7:30, 8:30 PM)</li>
+            <li>Captain Cacao Meet & Greet (7:30, 8:30, 9:30, 10:30 PM)</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Shopping</h4>
+          <ul>
+            <li>Other Worlds Mercantile</li>
+            <li>Moonship Chocolates & Celestial Sweets</li>
+            <li>Sensorium Emporium</li>
+            <li>North Star Wintry Wonders</li>
+            <li>Nintendo Super Star Store</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPER NINTENDO WORLD -->
+    <section class="world-card" data-world="nintendo" style="--accent: #fb7185;">
+      <div class="world-header">
+        <h2>Super Nintendo World</h2>
+      </div>
+
+      <div class="section-title">Dining & Carts</div>
+      <div class="venue-grid">
+        <div class="venue" data-tags="vegan">
+          <div class="venue-name">Yoshi's Snack Island <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Red Koopa:</strong> Red shell calzone with Italian meat sauce and mozzarella.</li>
+            <li><strong>Green Koopas (Vegan):</strong> Green shell calzone with vegan Italian sausage, marinara, and vegan mozzarella.</li>
+          </ul>
+        </div>
+        <div class="venue" data-tags="">
+          <div class="venue-name">Turbo-Boost Treats & Seating</div>
+          <ul>
+            <li><strong>Turbo-Boost Treats:</strong> Popcorn, Legacy Soda.</li>
+            <li><strong>Toadstool Cafe:</strong> Open for seating only.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Mario Kart: Bowser's Challenge</li>
+            <li>Mine-Cart Madness</li>
+            <li>Yoshi's Adventure</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Mario & Luigi Meet & Greet (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Princess Peach Meet & Greet (8:00, 9:00, 10:00 PM)</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Shopping</h4>
+          <ul>
+            <li>1-UP Factory</li>
+            <li>Mario Motors</li>
+            <li>Funky's Fly 'n' Buy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK UNIVERSE -->
+    <section class="world-card" data-world="dark" style="--accent: #a78bfa;">
+      <div class="world-header">
+        <h2>Dark Universe</h2>
+      </div>
+
+      <div class="section-title">Dining & Bars</div>
+      <div class="venue-grid">
+        <div class="venue" data-tags="early vegan">
+          <div class="venue-name">Das Stakehaus <span class="badge badge-early">6:00 PM</span> <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>"Blood" Orange Chicken Sandwich:</strong> Flash fried marinated chicken thigh, blood orange sauce, pickles, familiar slaw, artisan bun, pub fries.</li>
+            <li><strong>Bits & Pieces:</strong> Seared glazed wild mushroom brisket meatloaf, charred green onion mashed potatoes, roasted baby carrot, squash, oyster mushrooms.</li>
+            <li><strong>Our Favorite Vegan Familiars Stuffed Cabbage (Vegan):</strong> Impossible stuffed cabbage, beet bucatini, bell pepper tomato sauce.</li>
+            <li><strong>Tender Skewer:</strong> Crispy chicken tenders with grapes and fries.</li>
+            <li><strong>Mini Red Velvet Death:</strong> Red velvet heart "beet" coffin cake, chocolate crumbs, puffed rice maggots.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="">
+          <div class="venue-name">De Lacey's Cottage</div>
+          <ul>
+            <li><strong>Warm Hearted Cinnamon Bites:</strong> Warm cinnamon sugar donut bites with cream cheese icing and streusel.</li>
+            <li><strong>ICEE</strong></li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="bar">
+          <div class="venue-name">Dark Universe Bars <span class="badge badge-bar">Close 10:45 PM</span></div>
+          <ul>
+            <li><strong>The Burning Blade Tavern:</strong> Hyde's Reagent, Jekyll's Reagent, Darkthorne Mead, Beer, Wine.</li>
+            <li><strong>Vending Carts:</strong> Canned Alcohol.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Monsters Unchained: The Frankenstein Experiment</li>
+            <li>Curse of the Werewolf</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Darkmoor Musician (8:00, 9:00, 10:00 PM)</li>
+            <li>Bride & Monster (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Ygor (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Invisible Man (8:00, 9:00, 10:00 PM)</li>
+            <li>The Hound (8:00, 8:30, 9:30, 10:30 PM)</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Shopping</h4>
+          <ul>
+            <li>Pretorius' Scientific Oddities</li>
+            <li>The Manor Storehouse</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIZARDING WORLD -->
+    <section class="world-card" data-world="wizarding" style="--accent: #38bdf8;">
+      <div class="world-header">
+        <h2>The Wizarding World of Harry Potter (Ministry of Magic)</h2>
+      </div>
+
+      <div class="section-title">Dining & Bars</div>
+      <div class="venue-grid">
+        <div class="venue" data-tags="early vegan">
+          <div class="venue-name">Le Gobelet Noir <span class="badge badge-early">6:00 PM</span> <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Coq Au Vin:</strong> Red wine marinated bone-in chicken breast, mushrooms, pancetta, pearl onions, pommes purée.</li>
+            <li><strong>Warm Shaved Beef Sandwich:</strong> Shaved corned beef, muenster, German mustard, multi-grain bread, salad or tavern frites.</li>
+            <li><strong>Ancient Forest Salad (Vegan):</strong> Kale, arugula, frisée, cucumbers, tomatoes, red onions, beets, ancient grains, dried berries, herb vinaigrette.</li>
+            <li><strong>Kinder Schnitzel:</strong> Crispy chicken tenders with frites and grapes.</li>
+            <li><strong>Bièraubeurre Crêpe:</strong> Shortbread cookie butter Bavarian cream, Bièraubeurre cream & drizzle, strawberries, shortbread garnish.</li>
+            <li><strong>Butterbeer:</strong> Hot, Cold, or Frozen.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="vegan">
+          <div class="venue-name">Café L'air De La Sirène <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Jambon Beurre:</strong> Ham, gruyère, Dijon mustard butter, French baguette, house greens.</li>
+            <li><strong>Boeuf Bourguignon:</strong> Burgundy-braised beef, mushrooms, pearl onions, roasted carrots, bacon lardons, pommes purée.</li>
+            <li><strong>Cassoulet Vegetalien (Vegan):</strong> Cannellini beans, vegan sausage & bacon, trumpet mushrooms, carrots, tomatoes, baguette croutons.</li>
+            <li><strong>Poulet Frit:</strong> Crispy chicken tenders.</li>
+            <li><strong>Bièraubeurre Crêpe & Butterbeer (Hot, Cold, Frozen).</strong></li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="bar">
+          <div class="venue-name">Carts & Bars <span class="badge badge-bar">Close 10:45 PM</span></div>
+          <ul>
+            <li><strong>Bièraubeurre Cart:</strong> Cold or Frozen Butterbeer.</li>
+            <li><strong>Bar Moonshine:</strong> See menu onsite.</li>
+            <li><strong>Vending Carts:</strong> Canned Alcohol.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Harry Potter and the Battle at the Ministry</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Interactive Portraits (7:30 to 11:00 PM)</li>
+            <li>Cosme Acajor (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>International Wizarding Students (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Auror (8:00, 9:00, 10:00 PM)</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Shopping</h4>
+          <ul>
+            <li>Les Galeries Mirifiques</li>
+            <li>Cosme Acajor Baguettes Magique</li>
+            <li>K. Rammelle</li>
+            <li>Tour En Floo</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ISLE OF BERK -->
+    <section class="world-card" data-world="berk" style="--accent: #fb923c;">
+      <div class="world-header">
+        <h2>How to Train Your Dragon (Isle of Berk)</h2>
+      </div>
+
+      <div class="section-title">Dining & Carts</div>
+      <div class="venue-grid">
+        <div class="venue" data-tags="early vegan">
+          <div class="venue-name">Mead Hall <span class="badge badge-early">6:00 PM</span> <span class="badge badge-vegan">Vegan</span></div>
+          <ul>
+            <li><strong>Gobber the Belch's Chicken Leg:</strong> Roasted chicken leg, herb garlic potatoes, roasted carrots, Cipollini onions, wild berry BBQ sauce.</li>
+            <li><strong>Stoicks Viking Burger:</strong> Angus beef, American cheese, bacon, lingonberry-onion jam, pickles, arugula, garlic aioli, pumpernickel kaiser bun, Nordic fries.</li>
+            <li><strong>Nordic Harvest Salad (Vegan):</strong> Kale, arugula, red cabbage, ancient grains, blueberries, radishes, apples, trail mix, raspberry walnut vinaigrette.</li>
+            <li><strong>Nightlights Chicken Tenders:</strong> With Nordic fries and grapes.</li>
+            <li><strong>Yaknog:</strong> Malted chocolate & cinnamon dessert drink with whipped topping.</li>
+          </ul>
+        </div>
+
+        <div class="venue" data-tags="">
+          <div class="venue-name">Spit Fyre Grill & Hooligan's Grog & Gruel</div>
+          <ul>
+            <li><strong>Mini Classic Mac & Cheese Cone:</strong> Creamy mac & cheese with fish-shaped crackers in a crunchy cone.</li>
+            <li><strong>Mini Snoggletog Harvest Cone:</strong> Mac & cheese cone with maple-glazed turkey, lingonberry drizzle, sweet potatoes, sage chimichurri, stuffing crumbles.</li>
+            <li><strong>Viking Snack Cart:</strong> Popcorn.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-box">
+          <h4>Attractions</h4>
+          <ul>
+            <li>Hiccup's Wing Gliders</li>
+            <li>Dragon Racer's Rally</li>
+            <li>Viking Training Camp</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Entertainment</h4>
+          <ul>
+            <li>Toothless Meet & Greet (7:30 to 11:00 PM)</li>
+            <li>Astrid & Stormfly (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Gobber (7:30, 8:30, 9:30, 10:30 PM)</li>
+            <li>Ruffnut & Tuffnut (8:00, 9:00, 10:00 PM)</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h4>Shopping</h4>
+          <ul>
+            <li>Viking Traders</li>
+            <li>How to Treat Your Dragon</li>
+            <li>Hiccup's Work Shop</li>
+            <li>Toothless' Treasures</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <strong>Additional Info:</strong>
+    <strong>Allergies:</strong> Speak with a catering or F&B Team Member onsite. &bull;
+    <strong>Rentals:</strong> Complimentary strollers & wheelchairs; ECVs available to rent. &bull;
+    <strong>Health Services:</strong> Front of park near Guest Relations & near Family Care Center. &bull;
+    <strong>Smoking:</strong> Designated areas outside Park Entrance.
+  </footer>
+
 </div>
-<footer>Note: Source HTML was truncated mid-Celestial Park. Reattach complete file to update.</footer>
-<script>/* basic tab/filter JS added */</script>
+
 </body>
 </html>
